@@ -16,6 +16,7 @@ public class Mes
     ,IExportCSV
     ,IChatStyleExtention
     ,IGameBookExtention
+    ,ITemplateEngine
 
 {
     public MesHeader header{get; set;}
@@ -75,3 +76,4 @@ public class Mes
 }
 
 /// ジェネリクスでJSONは各種型をJSON出力できるようにする
+/// 
