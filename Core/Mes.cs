@@ -30,7 +30,7 @@ public class Mes
     public Mes(string MesText, ref MesConfig conf)
     {
         //ヘッダーデリミタでの分離
-        var text = new Regex(conf.header_delimiter).Split(MesText);
+        var text = new Regex(conf.header_delimiter).Split(MesText, 2);
    
         if (text.Length == 1)
         {
