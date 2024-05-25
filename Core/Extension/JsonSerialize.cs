@@ -7,7 +7,7 @@ namespace Mes.Core;
 
 public interface IJsonSerialize
 {
-    public string ToJson() => JsonSerialize.ToJson<IJsonSerialize>(this, WriteIndented: false);
+    public string ToJson(bool WriteIndented = false);
 }
 
 

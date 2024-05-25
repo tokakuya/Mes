@@ -3,6 +3,13 @@
 using Mes.Core;
 using System.Text.Json.Serialization;
 
+//TODO: Interfaceに依存させるようにする
+public interface IMesConfig
+{
+    public string Name {get;set;}
+
+}
+
 public record MesConfig
     :IJsonSerialize
 {
@@ -82,6 +89,11 @@ public record MesConfig
     {
     }
 
-    public string ToJson() => JsonSerialize.ToJson<MesConfig>(this);
+    public MesConfig SetVariables(string headerText){
+        //TODO: ヘッダーテキストから変数を抜き出してコンフィグにセットする
+        return this;
+    }
+
+    public string ToJson(bool WriteIndented = false) => JsonSerialize.ToJson<MesConfig>(this, WriteIndented);
 }
 

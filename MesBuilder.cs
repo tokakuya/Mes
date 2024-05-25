@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using System.IO;
 
 public interface IFlatter
 {
@@ -45,11 +46,15 @@ public class MesBuilder
     public MesBuilder(string rawText, MesConfig config)
     {
         SetRawText(rawText);
+        string headline = new StringReader(this.RawText).ReadLine() ?? "";
         this.MesConfig = config;
+        // 1. ヘッダーデリミタの取得と設定
+        this.MesConfig.header_delimiter = this.GetHeaderDelimiter(headline);
+
     }
     public Mes Build(bool skipDoFlat = false)
     {
-        if (!skipDoFlat) DoFlat();
+        //if (!skipDoFlat) DoFlat();
         return new Mes(this.RawText, ref MesConfig);
     }
 
@@ -68,6 +73,17 @@ public class MesBuilder
 
     public void printMesConfig(){
         System.Console.Out.WriteLine(System.Text.Json.JsonSerializer.Serialize(this.MesConfig));
+    }
+
+    private string GetHeaderDelimiter(string headerText, string matchReg = @"\$header_delimiter\s*=(?<value>.*)"){
+        Match varNameMatch = new Regex(matchReg).Match(headerText);
+        if (varNameMatch.Success)
+        {
+            //TODO:リファクタ
+            var value = varNameMatch.Groups["value"].Value;
+            return value;
+        }
+        else return this.MesConfig.header_delimiter;
     }
 }
 

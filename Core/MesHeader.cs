@@ -6,13 +6,9 @@ namespace Mes.Core;
 
 public class MesHeader
 {
-    string defaultCharactorName = "";
     public string headerRaw { get; } = "";
 
-    public MesHeader()
-    {
-        
-    }
+    public MesHeader(){}
     public MesHeader(string headerText)
     {
         this.headerRaw = headerText;
@@ -22,6 +18,7 @@ public class MesHeader
     {
         this.headerRaw = headerText;
         //SetConfigVariable(headerText, ref conf);
+        conf.SetVariables(headerText);
         SetHeaderVariableToCofig(headerText, ref conf);
     }
 
@@ -105,7 +102,6 @@ public class MesHeader
 
     public MesHeader SetHeaderVariableToCofig(string headerText, ref MesConfig _conf)
     {
-
         //NOTE: 本当はヘッダーテキストからの探査を1回でやるほうが処理が早い
         SetValiable(headerText, ref _conf.dialogue_count_config.ignore_char, new Regex(@"\$ignore_char\s*=(?<value>.*)", RegexOptions.Compiled));
         SetValiable(headerText, ref _conf.mes_piece_config.decorator.charactor, new Regex(@"\$deco_charactor\s*=(?<value>.*)", RegexOptions.Compiled));
@@ -115,7 +111,6 @@ public class MesHeader
         SetValiable(headerText, ref _conf.mes_piece_config.decorator.timing, new Regex(@"\$deco_timing\s*=(?<value>.*)", RegexOptions.Compiled));
         SetValiable(headerText, ref _conf.mes_piece_config.decorator.ext_field, new Regex(@"\$deco_ext_field\s*=(?<value>.*)", RegexOptions.Compiled));
         SetValiable(headerText, ref _conf.mes_piece_config.default_charactor_name, new Regex(@"\$default_charactor_name\s*=(?<value>.*)", RegexOptions.Compiled));
-
 
         return this;
     }

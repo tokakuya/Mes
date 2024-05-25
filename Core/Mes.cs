@@ -22,26 +22,27 @@ public class Mes
     public MesHeader header{get; set;}
     public MesBody body{get; set;}
 
-    public Mes()
-    {
+    [JsonIgnore]
+    internal MesConfig config;
 
-    }
+    //public Mes(): this("", ref new MesConfig());
 
     public Mes(string MesText, ref MesConfig conf)
     {
         //ヘッダーデリミタでの分離
-        var text = new Regex(conf.header_delimiter).Split(MesText, 2);
+        this.config = conf;
+        var text = new Regex(config.header_delimiter).Split(MesText, 2);
    
         if (text.Length == 1)
         {
             //ヘッダーなし
             this.header = new MesHeader();
-            this.body = new MesBody(text[0]);
-        }else if(text.Length == 2)
+            this.body = new MesBody(text[0], in this.config);
+        }else
         {
             //ヘッダーあり
-            this.header = new MesHeader(text[0], ref conf);
-            this.body = new MesBody(text[1], conf);
+            this.header = new MesHeader(text[0], ref this.config);
+            this.body = new MesBody(text[1], in this.config);
         }
     }
 
@@ -56,22 +57,16 @@ public class Mes
         }
     }
 
-    //Mesからテキストに再変換するためのメソッド
-    public string ToMesText(){
-        
-        return "";
-    }
-
     //public Dictionary<string, int> CountDialogueWithCharactor(char[] ignore_char) => DialogueTextCount.GetDialogueTextCount(this, ignore_char);
 
-    public string ToJson(bool WriteIndented = true) => this.ToJson<Mes>(WriteIndented);
+    public string ToJson(bool WriteIndented = true) => JsonSerialize.ToJson<Mes>(this, WriteIndented);
     public byte[] SerializeToUtf8Bytes()
     {
         return JsonSerializer.SerializeToUtf8Bytes(this);
     }
 
     public Dictionary<string, int> CountDialogueWithCharactor(char[] ignore_char) => DialogueTextCount.GetDialogueTextCount(this, ignore_char);
-    public Dictionary<string, int> CountDialogueWithCharactor() => DialogueTextCount.GetDialogueTextCount(this, new char[]{});
+    public Dictionary<string, int> CountDialogueWithCharactor() => DialogueTextCount.GetDialogueTextCount(this, []);
 
 }
 

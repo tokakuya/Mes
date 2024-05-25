@@ -191,14 +191,7 @@ public record MesPiece
         //return String.Join(",", result);
     }
 
-    public string ToJson()
-    {
-        return JsonSerializer.Serialize(this);
-    }
-    public byte[] SerializeToUtf8Bytes()
-    {
-        return JsonSerializer.SerializeToUtf8Bytes(this);
-    }
+    public string ToJson(bool WriteIndented = true) => JsonSerialize.ToJson<MesPiece>(this, WriteIndented);
 
 }
 

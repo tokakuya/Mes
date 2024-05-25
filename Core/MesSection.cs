@@ -43,6 +43,7 @@ public record MesSection
 
         return new string[]{"unknown property"};
     }
-    
+    public string ToJson(bool WriteIndented = true) => JsonSerialize.ToJson<MesSection>(this, WriteIndented);
+
 }
 

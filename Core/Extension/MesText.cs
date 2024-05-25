@@ -11,6 +11,7 @@ public interface IExportMesText {
     public MesHeader header { get; set; }
     public MesBody body { get; set; }
     public string ExportMesText(MesConfig config) => MesTextExtention.ExportMesText(this, config);
+    public string ExportMesText() => MesTextExtention.ExportMesText(this, new MesConfig());
 
 }
 
